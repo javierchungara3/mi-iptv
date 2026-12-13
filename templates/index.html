@@ -32,7 +32,7 @@
     <div class="player-box">
         <video id="video" controls playsinline preload="auto"></video>
         <div class="epg-bar">
-            <div class="epg-title" id="canalTitle">Selecciona un canal</div>
+            <div class="epg-title" id="canalTitle">Selecciona un canal libre</div>
             <div class="epg-now" id="epgNow">Sin guía XMLTV cargada</div>
             <div class="epg-next" id="epgNext">Toca ⚙️ EPG para vincular tu enlace XMLTV</div>
         </div>
@@ -106,7 +106,7 @@
                 });
                 epgData = map;
                 document.getElementById('epgNow').textContent = 'Guía XMLTV lista';
-                document.getElementById('epgNext').textContent = 'Selecciona un canal para ver horarios';
+                document.getElementById('epgNext').textContent = 'Selecciona un canal libre para ver horarios';
             } catch (e) {
                 document.getElementById('epgNow').textContent = 'Transmisión en vivo';
                 document.getElementById('epgNext').textContent = 'Guía XMLTV no disponible';
