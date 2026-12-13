@@ -31,6 +31,15 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Mi IPTV Pro" "com.javier.miiptv" --web-dir www
+          cat << 'EOC' > capacitor.config.json
+{
+  "appId": "com.javier.miiptv",
+  "appName": "Mi IPTV Pro",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}
+EOC
           npx cap add android
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
           npx cap sync android

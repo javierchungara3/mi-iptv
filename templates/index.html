@@ -140,17 +140,31 @@
             if (cardEl) cardEl.classList.add('active');
             document.getElementById('canalTitle').textContent = `📺 ${canal.name}`;
             actualizarInfoEPG(canal);
-            if (hls) hls.destroy();
-            if (Hls.isSupported()) {
-                hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 20000 });
-                hls.loadSource(canal.url);
-                hls.attachMedia(video);
-                hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-                hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) hls.startLoad(); });
-            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = canal.url;
-                video.play().catch(() => {});
-            }
+            if (hls) { hls.destroy(); hls = null; }
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+
+            // 1. Intentar primero motor nativo Android (evita bloqueos CORS de servidores IPTV)
+            video.src = canal.url;
+            video.play().catch(() => {
+                // 2. Respaldo con HLS.js si el motor nativo requiere transmuxing
+                if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+                    hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 20000 });
+                    hls.loadSource(canal.url);
+                    hls.attachMedia(video);
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+                    hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) hls.startLoad(); });
+                }
+            });
+            video.onerror = () => {
+                if (!hls && typeof Hls !== 'undefined' && Hls.isSupported()) {
+                    hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60 });
+                    hls.loadSource(canal.url);
+                    hls.attachMedia(video);
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+                }
+            };
         }
 
         function parseM3U(texto) {
