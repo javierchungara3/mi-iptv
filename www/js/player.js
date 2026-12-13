@@ -1,75 +1,4 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mi IPTV Pro</title>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
-    <style>
-        :root { --bg: #0f172a; --card: #1e293b; --accent: #3b82f6; --text: #f8fafc; --muted: #94a3b8; }
-        * { box-sizing: border-box; }
-        body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; }
-        .player-box { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-bottom: 8px; }
-        video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; display: block; }
-        .epg-bar { background: var(--card); padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid var(--accent); }
-        .epg-title { font-weight: bold; color: #fff; }
-        .epg-now { color: #38bdf8; font-size: 12px; margin-top: 4px; font-weight: 600; }
-        .epg-next { color: var(--muted); font-size: 12px; margin-top: 2px; }
-        .controls { display: flex; gap: 8px; margin: 8px 0; }
-        select, input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: white; font-size: 14px; }
-        .btn-epg { padding: 0 12px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: #38bdf8; font-weight: bold; cursor: pointer; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; padding-bottom: 30px; }
-        .card { background: var(--card); padding: 12px 10px; border-radius: 8px; cursor: pointer; position: relative; border: 1px solid transparent; }
-        .card.active { border-color: var(--accent); background: #1d4ed833; }
-        .card-name { font-size: 13px; font-weight: 600; word-break: break-word; padding-right: 22px; }
-        .card-group { font-size: 11px; color: var(--muted); margin-top: 6px; }
-        .fav-btn { position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 16px; color: #64748b; }
-        .fav-btn.saved { color: #facc15; }
-        .status { font-size: 12px; color: var(--muted); text-align: center; margin: 8px 0; }
-    </style>
-</head>
-<body>
-    <div class="player-box">
-        <video id="video" controls playsinline preload="auto"></video>
-        <div class="epg-bar">
-            <div class="epg-title" id="canalTitle">Selecciona un canal libre</div>
-            <div class="epg-now" id="epgNow">Sin guía XMLTV cargada</div>
-            <div class="epg-next" id="epgNext">Toca ⚙️ EPG para vincular tu enlace XMLTV</div>
-        </div>
-    </div>
-    <div class="controls">
-        <select id="listaSelect" onchange="cargarLista()">
-            <option value="FAVORITOS">⭐ Mis Favoritos</option>
-            <option value="bolivia_completa.m3u" selected>🇧🇴 Bolivia Completa</option>
-            <option value="bolivia_ligera.m3u">🇧🇴 Bolivia Ligera</option>
-            <option value="respaldo_bolivia.m3u">🇧🇴 Respaldo Bolivia</option>
-            <option value="sin_cortes.m3u">⚡ Sin Cortes</option>
-            <option value="ultra_baja.m3u">📶 Ultra Baja</option>
-            <option value="menos_300k.m3u">📉 Menos 300k</option>
-            <option value="cat_deportes.m3u">⚽ Deportes</option>
-            <option value="cat_cine.m3u">🎬 Cine</option>
-            <option value="cat_noticias.m3u">📰 Noticias</option>
-            <option value="cat_infantil.m3u">🧸 Infantil</option>
-            <option value="cat_musica.m3u">🎵 Música</option>
-            <option value="latam_200.m3u">🌎 Latam 200</option>
-            <option value="latam_400.m3u">🌎 Latam 400</option>
-            <option value="global_2000.m3u">🌐 Global +2000 Canales</option>
-        </select>
-        <select id="netMode" onchange="cambiarModoRed()" style="max-width:115px;color:#38bdf8;font-weight:bold;">
-            <option value="auto" selected>📶 Auto (Fluido)</option>
-            <option value="300">📉 300k</option>
-            <option value="200">🐢 200k</option>
-            <option value="100">🆘 100k</option>
-        </select>
-        <button class="btn-epg" onclick="configurarEPG()">⚙️ EPG</button>
-    </div>
-    <div class="controls">
-        <input type="search" id="buscador" placeholder="🔍 Buscar canal..." oninput="filtrarCanales()">
-    </div>
-    <div id="status" class="status"></div>
-    <div id="canales" class="grid"></div>
-    <script>
-        const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/main/";
+const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/main/";
         const video = document.getElementById('video');
         let hls = null, canalesActuales = [], epgData = {};
         let favoritos = JSON.parse(localStorage.getItem('iptv_favoritos') || '[]');
@@ -394,6 +323,3 @@
         }, 1000);
 
         window.onload = () => { cargarLista(); cargarEPG(); };
-    </script>
-</body>
-</html>

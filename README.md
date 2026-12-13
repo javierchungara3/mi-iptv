@@ -19,7 +19,7 @@ Aplicación móvil Android y plataforma de gestión automatizada de listas IPTV 
 2. Descarga e instala **`Mi-IPTV-Pro.apk`** directamente en tu teléfono.
 
 ## 📂 Arquitectura del Proyecto
-* `templates/index.html` — Interfaz móvil, reproductor adaptativo HLS.js/Nativo y lector XMLTV.
+* `www/index.html`, `www/css/style.css`, `www/js/player.js` — Interfaz móvil, reproductor adaptativo HLS.js/Nativo y lector XMLTV.
 * `src/limpiar_listas.py` — Motor de verificación profunda de streams y filtrado anti-geobloqueo.
 * `.github/workflows/build-apk.yml` — Compilación automática de Android con Capacitor y publicación en Releases.
 * `.github/workflows/auto-clean-m3u.yml` — Mantenimiento automático cada 6 horas de las listas `.m3u`.

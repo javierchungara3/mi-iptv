@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi IPTV Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="player-box">
+        <video id="video" controls playsinline preload="auto"></video>
+        <div class="epg-bar">
+            <div class="epg-title" id="canalTitle">Selecciona un canal libre</div>
+            <div class="epg-now" id="epgNow">Sin guía XMLTV cargada</div>
+            <div class="epg-next" id="epgNext">Toca ⚙️ EPG para vincular tu enlace XMLTV</div>
+        </div>
+    </div>
+    <div class="controls">
+        <select id="listaSelect" onchange="cargarLista()">
+            <option value="FAVORITOS">⭐ Mis Favoritos</option>
+            <option value="bolivia_completa.m3u" selected>🇧🇴 Bolivia Completa</option>
+            <option value="bolivia_ligera.m3u">🇧🇴 Bolivia Ligera</option>
+            <option value="respaldo_bolivia.m3u">🇧🇴 Respaldo Bolivia</option>
+            <option value="sin_cortes.m3u">⚡ Sin Cortes</option>
+            <option value="ultra_baja.m3u">📶 Ultra Baja</option>
+            <option value="menos_300k.m3u">📉 Menos 300k</option>
+            <option value="cat_deportes.m3u">⚽ Deportes</option>
+            <option value="cat_cine.m3u">🎬 Cine</option>
+            <option value="cat_noticias.m3u">📰 Noticias</option>
+            <option value="cat_infantil.m3u">🧸 Infantil</option>
+            <option value="cat_musica.m3u">🎵 Música</option>
+            <option value="latam_200.m3u">🌎 Latam 200</option>
+            <option value="latam_400.m3u">🌎 Latam 400</option>
+            <option value="global_2000.m3u">🌐 Global +2000 Canales</option>
+        </select>
+        <select id="netMode" onchange="cambiarModoRed()" style="max-width:115px;color:#38bdf8;font-weight:bold;">
+            <option value="auto" selected>📶 Auto (Fluido)</option>
+            <option value="300">📉 300k</option>
+            <option value="200">🐢 200k</option>
+            <option value="100">🆘 100k</option>
+        </select>
+        <button class="btn-epg" onclick="configurarEPG()">⚙️ EPG</button>
+    </div>
+    <div class="controls">
+        <input type="search" id="buscador" placeholder="🔍 Buscar canal..." oninput="filtrarCanales()">
+    </div>
+    <div id="status" class="status"></div>
+    <div id="canales" class="grid"></div>
+    <script src="js/player.js"></script>
+</body>
+</html>

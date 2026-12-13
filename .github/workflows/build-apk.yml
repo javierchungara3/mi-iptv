@@ -26,8 +26,7 @@ jobs:
 
       - name: Empaquetar Web App en Android
         run: |
-          mkdir -p www
-          cp templates/index.html www/index.html
+          echo "Usando carpeta modular www/"
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Mi IPTV Pro" "com.javier.miiptv" --web-dir www
