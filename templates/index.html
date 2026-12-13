@@ -30,7 +30,7 @@
 </head>
 <body>
     <div class="player-box">
-        <video id="video" controls autoplay playsinline></video>
+        <video id="video" controls playsinline preload="auto"></video>
         <div class="epg-bar">
             <div class="epg-title" id="canalTitle">Selecciona un canal</div>
             <div class="epg-now" id="epgNow">Sin guía XMLTV cargada</div>
@@ -53,6 +53,12 @@
             <option value="cat_musica.m3u">🎵 Música</option>
             <option value="latam_200.m3u">🌎 Latam 200</option>
             <option value="latam_400.m3u">🌎 Latam 400</option>
+        </select>
+        <select id="netMode" onchange="cambiarModoRed()" style="max-width:115px;color:#38bdf8;font-weight:bold;">
+            <option value="auto">📶 Auto</option>
+            <option value="300">📉 300k</option>
+            <option value="200" selected>🐢 200k</option>
+            <option value="100">🆘 100k</option>
         </select>
         <button class="btn-epg" onclick="configurarEPG()">⚙️ EPG</button>
     </div>
@@ -135,34 +141,101 @@
             }
         }
 
+        let canalActual = null;
+        let bufferTimer = null;
+
+        function cambiarModoRed() {
+            if (canalActual) playStream(canalActual, document.querySelector('.card.active'));
+        }
+
+        function getNetConfig() {
+            const mode = document.getElementById('netMode').value;
+            if (mode === '100') return { maxBps: 150000, bufSec: 60, preBuf: 6, label: '🆘 Modo 100k (Colchón 6s)' };
+            if (mode === '200') return { maxBps: 260000, bufSec: 45, preBuf: 4, label: '🐢 Modo 200k (Colchón 4s)' };
+            if (mode === '300') return { maxBps: 380000, bufSec: 35, preBuf: 2, label: '📉 Modo 300k (Colchón 2s)' };
+            return { maxBps: 0, bufSec: 30, preBuf: 0, label: '📶 Auto' };
+        }
+
+        function iniciarReproduccionConColchon(cfg) {
+            if (bufferTimer) { clearInterval(bufferTimer); bufferTimer = null; }
+            if (cfg.preBuf <= 0) {
+                video.play().catch(() => {});
+                return;
+            }
+            document.getElementById('epgNext').textContent = `${cfg.label} • Llenando búfer...`;
+            let intentos = 0;
+            bufferTimer = setInterval(() => {
+                intentos++;
+                let buffered = 0;
+                if (video.buffered.length > 0) {
+                    buffered = video.buffered.end(video.buffered.length - 1) - video.currentTime;
+                }
+                document.getElementById('epgNext').textContent = `${cfg.label} • Búfer: ${buffered.toFixed(1)}s / ${cfg.preBuf}s`;
+                if (buffered >= cfg.preBuf || intentos >= 12) {
+                    clearInterval(bufferTimer);
+                    bufferTimer = null;
+                    video.play().catch(() => {});
+                }
+            }, 500);
+        }
+
         function playStream(canal, cardEl) {
+            canalActual = canal;
+            if (bufferTimer) { clearInterval(bufferTimer); bufferTimer = null; }
             document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
             if (cardEl) cardEl.classList.add('active');
             document.getElementById('canalTitle').textContent = `📺 ${canal.name}`;
             actualizarInfoEPG(canal);
+
+            const cfg = getNetConfig();
             if (hls) { hls.destroy(); hls = null; }
             video.pause();
             video.removeAttribute('src');
             video.load();
 
-            // 1. Intentar primero motor nativo Android (evita bloqueos CORS de servidores IPTV)
-            video.src = canal.url;
-            video.play().catch(() => {
-                // 2. Respaldo con HLS.js si el motor nativo requiere transmuxing
-                if (typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 20000 });
-                    hls.loadSource(canal.url);
-                    hls.attachMedia(video);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-                    hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) hls.startLoad(); });
-                }
-            });
+            // Si el usuario eligió ahorro (100k/200k/300k) y HLS.js está disponible, intentar fijar calidad mínima primero
+            const usarHlsAhorro = cfg.maxBps > 0 && typeof Hls !== 'undefined' && Hls.isSupported();
+
+            const usarNativo = () => {
+                if (hls) { hls.destroy(); hls = null; }
+                video.src = canal.url;
+                iniciarReproduccionConColchon(cfg);
+            };
+
+            if (usarHlsAhorro) {
+                hls = new Hls({
+                    startLevel: 0,
+                    abrEwmaDefaultEstimate: cfg.maxBps,
+                    maxBufferLength: cfg.bufSec,
+                    maxMaxBufferLength: 90,
+                    maxBufferHole: 2.5,
+                    manifestLoadingTimeOut: 20000,
+                    fragLoadingTimeOut: 30000
+                });
+                hls.loadSource(canal.url);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, (e, data) => {
+                    if (data.levels && data.levels.length > 1) {
+                        // Bloquear al nivel de menor bitrate disponible
+                        hls.currentLevel = 0;
+                        hls.loadLevel = 0;
+                        hls.autoLevelCapping = 0;
+                    }
+                    iniciarReproduccionConColchon(cfg);
+                });
+                hls.on(Hls.Events.ERROR, (e, d) => {
+                    if (d.fatal) usarNativo(); // Si hay bloqueo CORS en ese canal, salta al motor nativo con colchón
+                });
+            } else {
+                usarNativo();
+            }
+
             video.onerror = () => {
                 if (!hls && typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60 });
+                    hls = new Hls({ startLevel: 0, maxBufferLength: cfg.bufSec, maxBufferHole: 2.5 });
                     hls.loadSource(canal.url);
                     hls.attachMedia(video);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => iniciarReproduccionConColchon(cfg));
                 }
             };
         }
