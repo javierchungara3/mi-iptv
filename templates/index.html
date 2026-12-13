@@ -300,6 +300,32 @@
             }
         }
 
+
+        let respaldoGlobalCache = null;
+
+        async function buscarRespaldoGlobal(canalFallido) {
+            document.getElementById("epgNext").textContent = "🔍 Buscando servidor de respaldo en +2500 canales...";
+            try {
+                if (!respaldoGlobalCache) {
+                    const res = await fetch(GITHUB_RAW + "global_2000.m3u?t=" + Date.now());
+                    respaldoGlobalCache = parseM3U(await res.text());
+                }
+                const nombreLimpio = canalFallido.name.split("(")[0].trim().toLowerCase();
+                const alternativo = respaldoGlobalCache.find(c =>
+                    c.url !== canalFallido.url &&
+                    c.name.toLowerCase().includes(nombreLimpio)
+                );
+                if (alternativo) {
+                    document.getElementById("epgNext").textContent = "✅ Respaldo encontrado: conectando...";
+                    playStream(alternativo, null);
+                } else {
+                    document.getElementById("epgNext").textContent = "❌ Sin servidor alternativo disponible";
+                }
+            } catch (e) {
+                document.getElementById("epgNext").textContent = "⚠️ Error buscando respaldo";
+            }
+        }
+
         // === VIGILANTE ANTI-CORTES (WATCHDOG) ===
         let ultimoTiempoVideo = -1;
         let segundosCongelado = 0;
@@ -332,6 +358,11 @@
                 document.getElementById('epgNext').textContent = `⚠️ Señal lenta (${segundosCongelado}/5s)...`;
                 if (segundosCongelado >= 5) {
                     segundosCongelado = 0;
+                    if (!canalActual._intentoRespaldo) {
+                        canalActual._intentoRespaldo = true;
+                        buscarRespaldoGlobal(canalActual);
+                        return;
+                    }
                     document.getElementById('epgNext').textContent = `🔄 Reconectando flujo automáticamente...`;
                     if (hls) {
                         hls.recoverMediaError();
