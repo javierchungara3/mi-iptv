@@ -198,11 +198,29 @@ const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/ma
             filtrarCanales();
         }
 
-        function renderCanales(lista) {
+        let listaFiltradaGlobal = [];
+        let limiteRender = 100;
+
+        function renderCanales(lista, reset = true) {
             const cont = document.getElementById('canales');
-            cont.innerHTML = '';
-            document.getElementById('status').textContent = `${lista.length} canales disponibles`;
-            lista.forEach(c => {
+            if (reset) {
+                listaFiltradaGlobal = lista;
+                limiteRender = 100;
+                cont.innerHTML = '';
+            }
+            const total = listaFiltradaGlobal.length;
+            const inicio = reset ? 0 : limiteRender - 100;
+            const lote = listaFiltradaGlobal.slice(inicio, limiteRender);
+
+            document.getElementById('status').textContent = total > limiteRender
+                ? `Mostrando ${Math.min(limiteRender, total)} de ${total} canales (usa el buscador para filtrar)`
+                : `${total} canales disponibles`;
+
+            const oldMore = document.getElementById('btnMore');
+            if (oldMore) oldMore.remove();
+
+            const frag = document.createDocumentFragment();
+            lote.forEach(c => {
                 const isFav = favoritos.some(f => f.url === c.url);
                 const div = document.createElement('div');
                 div.className = 'card';
@@ -211,8 +229,22 @@ const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/ma
                 div.querySelector('.fav-btn').onclick = (e) => toggleFavorito(e, c);
                 div.querySelector('.card-name').textContent = c.name;
                 div.querySelector('.card-group').textContent = c.group || 'TV en vivo';
-                cont.appendChild(div);
+                frag.appendChild(div);
             });
+            cont.appendChild(frag);
+
+            if (total > limiteRender) {
+                const more = document.createElement('button');
+                more.id = 'btnMore';
+                more.className = 'card';
+                more.style.cssText = 'grid-column:1/-1;background:#2563eb;color:#fff;font-weight:bold;border:none;';
+                more.textContent = `➕ Cargar 100 más (${total - limiteRender} restantes)`;
+                more.onclick = () => {
+                    limiteRender += 100;
+                    renderCanales(listaFiltradaGlobal, false);
+                };
+                cont.appendChild(more);
+            }
         }
 
         function filtrarCanales() {
