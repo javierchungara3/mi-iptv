@@ -146,6 +146,7 @@
         let bufferTimer = null;
 
         function cambiarModoRed() {
+            filtrarCanales();
             if (canalActual) playStream(canalActual, document.querySelector('.card.active'));
         }
 
@@ -207,7 +208,7 @@
                 hls = new Hls({
                     startLevel: 0,
                     abrEwmaDefaultEstimate: cfg.maxBps,
-                    liveSyncDurationCount: 4,
+                    liveSyncDurationCount: cfg.maxBps > 0 ? 6 : 3,
                     liveMaxLatencyDurationCount: 10,
                     maxBufferLength: 60,
                     maxMaxBufferLength: 90,
@@ -235,7 +236,7 @@
 
             video.onerror = () => {
                 if (!hls && typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    hls = new Hls({ startLevel: 0, liveSyncDurationCount: 4,
+                    hls = new Hls({ startLevel: 0, liveSyncDurationCount: cfg.maxBps > 0 ? 6 : 3,
                     liveMaxLatencyDurationCount: 10,
                     maxBufferLength: 60, maxBufferHole: 2.5 });
                     hls.loadSource(canal.url);
@@ -287,7 +288,12 @@
 
         function filtrarCanales() {
             const q = document.getElementById('buscador').value.toLowerCase();
-            renderCanales(canalesActuales.filter(c => c.name.toLowerCase().includes(q)));
+            const mode = document.getElementById('netMode').value;
+            renderCanales(canalesActuales.filter(c => {
+                const matchText = c.name.toLowerCase().includes(q);
+                if (mode === '100' && c.name.includes('1080p')) return false;
+                return matchText;
+            }));
         }
 
         async function cargarLista() {
