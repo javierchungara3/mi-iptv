@@ -56,9 +56,9 @@
             <option value="global_2000.m3u">🌐 Global +2000 Canales</option>
         </select>
         <select id="netMode" onchange="cambiarModoRed()" style="max-width:115px;color:#38bdf8;font-weight:bold;">
-            <option value="auto">📶 Auto</option>
+            <option value="auto" selected>📶 Auto (Fluido)</option>
             <option value="300">📉 300k</option>
-            <option value="200" selected>🐢 200k</option>
+            <option value="200">🐢 200k</option>
             <option value="100">🆘 100k</option>
         </select>
         <button class="btn-epg" onclick="configurarEPG()">⚙️ EPG</button>
@@ -207,7 +207,9 @@
                 hls = new Hls({
                     startLevel: 0,
                     abrEwmaDefaultEstimate: cfg.maxBps,
-                    maxBufferLength: cfg.bufSec,
+                    liveSyncDurationCount: 4,
+                    liveMaxLatencyDurationCount: 10,
+                    maxBufferLength: 60,
                     maxMaxBufferLength: 90,
                     maxBufferHole: 2.5,
                     manifestLoadingTimeOut: 20000,
@@ -233,7 +235,9 @@
 
             video.onerror = () => {
                 if (!hls && typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    hls = new Hls({ startLevel: 0, maxBufferLength: cfg.bufSec, maxBufferHole: 2.5 });
+                    hls = new Hls({ startLevel: 0, liveSyncDurationCount: 4,
+                    liveMaxLatencyDurationCount: 10,
+                    maxBufferLength: 60, maxBufferHole: 2.5 });
                     hls.loadSource(canal.url);
                     hls.attachMedia(video);
                     hls.on(Hls.Events.MANIFEST_PARSED, () => iniciarReproduccionConColchon(cfg));
@@ -341,7 +345,7 @@
             }
 
             // 1. Si el colchón cae casi a cero en modo ahorro, pausar 4s para recargar tanque
-            if (cfg.preBuf > 0 && buffered > 0 && buffered < 0.6 && video.readyState < 3) {
+            if (false && cfg.preBuf > 0) {
                 rebufferingActivo = true;
                 video.pause();
                 document.getElementById('epgNext').textContent = `⏳ Recargando colchón (${cfg.preBuf}s) para evitar cortes...`;
