@@ -9,16 +9,10 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar código del repositorio
+      - name: Descargar código
         uses: actions/checkout@v4
 
-      - name: Configurar Python y validar scripts
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-
-      - name: Configurar Node.js y Java para Android
+      - name: Configurar Node.js y Java 17
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -27,7 +21,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Empaquetar Web App en Android (Capacitor)
+      - name: Empaquetar Web App en Android
         run: |
           mkdir -p www
           cp templates/index.html www/index.html
@@ -35,6 +29,7 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Mi IPTV" "com.javier.miiptv" --web-dir www
           npx cap add android
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Compilar APK Debug
@@ -43,7 +38,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Subir APK generado a GitHub Actions
+      - name: Subir APK a GitHub Actions
         uses: actions/upload-artifact@v4
         with:
           name: mi-iptv-android-apk

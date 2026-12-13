@@ -2,52 +2,144 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mi IPTV Pro</title>
     <script src="https://jsdelivr.net"></script>
     <style>
-        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
-        video { width: 100%; max-height: 50vh; background: #000; border-radius: 10px; }
-        select, input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: none; background: #1e293b; color: white; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-        .card { background: #1e293b; padding: 12px; border-radius: 8px; cursor: pointer; text-align: center; font-size: 14px; }
-        .card:hover { background: #3b82f6; }
+        :root { --bg: #0f172a; --card: #1e293b; --accent: #3b82f6; --text: #f8fafc; --muted: #94a3b8; }
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; }
+        .player-box { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-bottom: 8px; }
+        video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; display: block; }
+        .epg-bar { background: var(--card); padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid var(--accent); }
+        .epg-title { font-weight: bold; }
+        .epg-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+        .controls { display: flex; gap: 8px; margin: 10px 0; }
+        select, input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: white; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; padding-bottom: 30px; }
+        .card { background: var(--card); padding: 12px 10px; border-radius: 8px; cursor: pointer; position: relative; border: 1px solid transparent; }
+        .card.active { border-color: var(--accent); background: #1d4ed833; }
+        .card-name { font-size: 13px; font-weight: 600; word-break: break-word; padding-right: 22px; }
+        .card-group { font-size: 11px; color: var(--muted); margin-top: 6px; }
+        .fav-btn { position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 16px; color: #64748b; }
+        .fav-btn.saved { color: #facc15; }
+        .status { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h2>📺 Mi IPTV Player</h2>
-    <video id="video" controls autoplay playsinline></video>
-    <select id="listaSelect" onchange="cargarLista()">
-        {% for l in listas %}
-        <option value="{{ l }}">{{ l }}</option>
-        {% endfor %}
-    </select>
+    <div class="player-box">
+        <video id="video" controls autoplay playsinline></video>
+        <div class="epg-bar">
+            <div class="epg-title" id="epgNow">Selecciona un canal</div>
+            <div class="epg-sub" id="epgNext">Sincronizado con GitHub</div>
+        </div>
+    </div>
+    <div class="controls">
+        <select id="listaSelect" onchange="cargarLista()">
+            <option value="FAVORITOS">⭐ Mis Favoritos</option>
+            <option value="bolivia_completa.m3u" selected>🇧🇴 Bolivia Completa</option>
+            <option value="bolivia_ligera.m3u">🇧🇴 Bolivia Ligera</option>
+            <option value="respaldo_bolivia.m3u">🇧🇴 Respaldo Bolivia</option>
+            <option value="sin_cortes.m3u">⚡ Sin Cortes</option>
+            <option value="ultra_baja.m3u">📶 Ultra Baja</option>
+            <option value="menos_300k.m3u">📉 Menos 300k</option>
+            <option value="cat_deportes.m3u">⚽ Deportes</option>
+            <option value="cat_cine.m3u">🎬 Cine</option>
+            <option value="cat_noticias.m3u">📰 Noticias</option>
+            <option value="cat_infantil.m3u">🧸 Infantil</option>
+            <option value="cat_musica.m3u">🎵 Música</option>
+            <option value="latam_200.m3u">🌎 Latam 200</option>
+            <option value="latam_400.m3u">🌎 Latam 400</option>
+        </select>
+    </div>
+    <div class="controls">
+        <input type="search" id="buscador" placeholder="🔍 Buscar canal..." oninput="filtrarCanales()">
+    </div>
+    <div id="status" class="status"></div>
     <div id="canales" class="grid"></div>
-
     <script>
+        const GITHUB_RAW = "https://githubusercontent.com";
         const video = document.getElementById('video');
-        function playStream(url) {
+        let hls = null, canalesActuales = [];
+        let favoritos = JSON.parse(localStorage.getItem('iptv_favoritos') || '[]');
+
+        function playStream(canal, cardEl) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            if (cardEl) cardEl.classList.add('active');
+            document.getElementById('epgNow').textContent = `📺 ${canal.name}`;
+            document.getElementById('epgNext').textContent = canal.group ? `${canal.group} | EPG: ${canal.tvgId || 'En vivo'}` : 'Transmisión en directo';
+            if (hls) hls.destroy();
             if (Hls.isSupported()) {
-                const hls = new Hls();
-                hls.loadSource(url);
+                hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 20000 });
+                hls.loadSource(canal.url);
                 hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+                hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) hls.startLoad(); });
             } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = url;
+                video.src = canal.url;
+                video.play().catch(() => {});
             }
         }
-        async function cargarLista() {
-            const lista = document.getElementById('listaSelect').value;
-            const res = await fetch('/api/canales/' + lista);
-            const data = await res.json();
+
+        function parseM3U(texto) {
+            const lines = texto.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const list = [];
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].startsWith('#EXTINF:')) {
+                    const info = lines[i];
+                    const name = info.split(',').pop().trim();
+                    const g = info.match(/group-title="([^"]*)"/i);
+                    const id = info.match(/tvg-id="([^"]*)"/i);
+                    const url = (i + 1 < lines.length && !lines[i + 1].startsWith('#')) ? lines[i + 1] : '';
+                    if (url) list.push({ name, url, group: g ? g[1] : '', tvgId: id ? id[1] : '' });
+                }
+            }
+            return list;
+        }
+
+        function toggleFavorito(e, canal) {
+            e.stopPropagation();
+            const idx = favoritos.findIndex(f => f.url === canal.url);
+            idx >= 0 ? favoritos.splice(idx, 1) : favoritos.push(canal);
+            localStorage.setItem('iptv_favoritos', JSON.stringify(favoritos));
+            if (document.getElementById('listaSelect').value === 'FAVORITOS') canalesActuales = favoritos;
+            filtrarCanales();
+        }
+
+        function renderCanales(lista) {
             const cont = document.getElementById('canales');
             cont.innerHTML = '';
-            data.forEach(c => {
+            document.getElementById('status').textContent = `${lista.length} canales disponibles`;
+            lista.forEach(c => {
+                const isFav = favoritos.some(f => f.url === c.url);
                 const div = document.createElement('div');
                 div.className = 'card';
-                div.textContent = c.name;
-                div.onclick = () => playStream(c.url);
+                div.onclick = () => playStream(c, div);
+                div.innerHTML = `<button class="fav-btn ${isFav ? 'saved' : ''}">${isFav ? '★' : '☆'}</button><div class="card-name"></div><div class="card-group"></div>`;
+                div.querySelector('.fav-btn').onclick = (e) => toggleFavorito(e, c);
+                div.querySelector('.card-name').textContent = c.name;
+                div.querySelector('.card-group').textContent = c.group || 'TV en vivo';
                 cont.appendChild(div);
             });
+        }
+
+        function filtrarCanales() {
+            const q = document.getElementById('buscador').value.toLowerCase();
+            renderCanales(canalesActuales.filter(c => c.name.toLowerCase().includes(q)));
+        }
+
+        async function cargarLista() {
+            const sel = document.getElementById('listaSelect').value;
+            document.getElementById('buscador').value = '';
+            if (sel === 'FAVORITOS') { canalesActuales = favoritos; renderCanales(canalesActuales); return; }
+            document.getElementById('status').textContent = 'Cargando lista...';
+            try {
+                const res = await fetch(GITHUB_RAW + sel + '?t=' + Date.now());
+                canalesActuales = parseM3U(await res.text());
+                renderCanales(canalesActuales);
+            } catch (err) {
+                document.getElementById('status').textContent = 'Error al cargar lista.';
+            }
         }
         window.onload = cargarLista;
     </script>
