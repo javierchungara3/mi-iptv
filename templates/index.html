@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mi IPTV Pro</title>
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
     <style>
         :root { --bg: #0f172a; --card: #1e293b; --accent: #3b82f6; --text: #f8fafc; --muted: #94a3b8; }
         * { box-sizing: border-box; }
@@ -62,11 +62,11 @@
     <div id="status" class="status"></div>
     <div id="canales" class="grid"></div>
     <script>
-        const GITHUB_RAW = "https://githubusercontent.com";
+        const GITHUB_RAW = "https://https://githubusercontent.com/javierchungara3/mi-iptv/main/";
         const video = document.getElementById('video');
         let hls = null, canalesActuales = [], epgData = {};
         let favoritos = JSON.parse(localStorage.getItem('iptv_favoritos') || '[]');
-        let epgUrl = localStorage.getItem('iptv_epg_url') || 'https://github.io';
+        let epgUrl = localStorage.getItem('iptv_epg_url') || 'https://iptv-org.github.io/epg/guides/bo/gatotv.com.xml';
 
         function parseXMLTVDate(str) {
             if (!str || str.length < 14) return null;
