@@ -1,25 +1,26 @@
-# 📺 Mi IPTV — Reproductor Multiplataforma & Gestor M3U
+# 📺 Mi IPTV Pro — Reproductor Android & Gestor M3U Autónomo
 
 ![Build APK](https://github.com)
+![Auto Clean](https://github.com)
 ![Licencia](https://shields.io)
 ![Python](https://shields.io)
 
-Aplicación cliente/servidor para gestionar, filtrar y reproducir listas IPTV (`.m3u`) optimizadas para conexiones de bajo ancho de banda.
+Aplicación móvil Android y plataforma de gestión automatizada de listas IPTV (`.m3u`) optimizada para conexiones de bajo ancho de banda (**100k / 200k / 300k**) y Wi-Fi.
 
-## 📂 Estructura del Proyecto
-* `src/app.py` — Servidor Flask y analizador (parser) de listas `.m3u`.
-* `templates/index.html` — Reproductor HLS adaptativo.
-* `.github/workflows/build-apk.yml` — Pipeline CI/CD que compila automáticamente el `.apk` de Android.
-* `*.m3u` — Listas categorizadas (Bolivia, Deportes, Cine, Noticias, Ultra Baja).
+## ✨ Características Principales
+* **100 % Autónoma en Android:** Sincroniza listas en vivo desde GitHub sin depender de servidores locales.
+* **Control de Ancho de Banda (`100k` / `200k` / `300k` / `Auto`):** Filtra canales pesados (`1080p`) en redes lentas y aplica retraso inteligente en vivo (`liveSyncDurationCount`) para evitar cortes.
+* **Vigilante Anti-Cortes & Respaldo Global:** Detecta congelamientos y busca servidores alternativos entre **+2,500 canales globales**.
+* **Guía EPG XMLTV & Favoritos:** Muestra programación por horas (`Ahora` / `Siguiente`) y guarda canales favoritos en el dispositivo.
+* **Robot CI/CD cada 6 horas:** Verifica la descarga real de video (`.ts`), filtra enlaces caídos y renueva las listas automáticamente en la nube.
 
-## 🚀 Ejecución Local en Termux
-```bash
-pip install -r requirements.txt
-python src/app.py
-```
-Abre tu navegador en `http://localhost:5000`.
+## 📲 Descarga Directa (APK Android)
+1. Ve a la sección **[Releases](https://github.com)** de este repositorio.
+2. Descarga e instala **`Mi-IPTV-Pro.apk`** directamente en tu teléfono.
 
-## 📱 Descargar APK Compilado
-1. Ve a la pestaña **Actions** en este repositorio.
-2. Selecciona la última ejecución de **Build App & Android APK**.
-3. Descarga el artefacto `mi-iptv-android-apk`.
+## 📂 Arquitectura del Proyecto
+* `templates/index.html` — Interfaz móvil, reproductor adaptativo HLS.js/Nativo y lector XMLTV.
+* `src/limpiar_listas.py` — Motor de verificación profunda de streams y filtrado anti-geobloqueo.
+* `.github/workflows/build-apk.yml` — Compilación automática de Android con Capacitor y publicación en Releases.
+* `.github/workflows/auto-clean-m3u.yml` — Mantenimiento automático cada 6 horas de las listas `.m3u`.
+* `tests/test_app.py` — Pruebas automatizadas de integridad de listas.
