@@ -1,9 +1,12 @@
-name: Build App & Android APK
+name: Build & Release Android APK
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-android:
@@ -27,19 +30,22 @@ jobs:
           cp templates/index.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Mi IPTV" "com.javier.miiptv" --web-dir www
+          npx cap init "Mi IPTV Pro" "com.javier.miiptv" --web-dir www
           npx cap add android
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
-      - name: Compilar APK Debug
+      - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Mi-IPTV-Pro.apk
 
-      - name: Subir APK a GitHub Actions
-        uses: actions/upload-artifact@v4
+      - name: Publicar APK directo en GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: mi-iptv-android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: Mi IPTV Pro v1.0.${{ github.run_number }}
+          body: "Compilación automática desde Termux con soporte XMLTV, favoritos y listas sincronizadas."
+          files: Mi-IPTV-Pro.apk

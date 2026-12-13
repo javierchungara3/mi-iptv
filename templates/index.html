@@ -12,10 +12,12 @@
         .player-box { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-bottom: 8px; }
         video { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; display: block; }
         .epg-bar { background: var(--card); padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid var(--accent); }
-        .epg-title { font-weight: bold; }
-        .epg-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-        .controls { display: flex; gap: 8px; margin: 10px 0; }
+        .epg-title { font-weight: bold; color: #fff; }
+        .epg-now { color: #38bdf8; font-size: 12px; margin-top: 4px; font-weight: 600; }
+        .epg-next { color: var(--muted); font-size: 12px; margin-top: 2px; }
+        .controls { display: flex; gap: 8px; margin: 8px 0; }
         select, input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: white; font-size: 14px; }
+        .btn-epg { padding: 0 12px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: #38bdf8; font-weight: bold; cursor: pointer; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; padding-bottom: 30px; }
         .card { background: var(--card); padding: 12px 10px; border-radius: 8px; cursor: pointer; position: relative; border: 1px solid transparent; }
         .card.active { border-color: var(--accent); background: #1d4ed833; }
@@ -23,15 +25,16 @@
         .card-group { font-size: 11px; color: var(--muted); margin-top: 6px; }
         .fav-btn { position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 16px; color: #64748b; }
         .fav-btn.saved { color: #facc15; }
-        .status { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0; }
+        .status { font-size: 12px; color: var(--muted); text-align: center; margin: 8px 0; }
     </style>
 </head>
 <body>
     <div class="player-box">
         <video id="video" controls autoplay playsinline></video>
         <div class="epg-bar">
-            <div class="epg-title" id="epgNow">Selecciona un canal</div>
-            <div class="epg-sub" id="epgNext">Sincronizado con GitHub</div>
+            <div class="epg-title" id="canalTitle">Selecciona un canal</div>
+            <div class="epg-now" id="epgNow">Sin guía XMLTV cargada</div>
+            <div class="epg-next" id="epgNext">Toca ⚙️ EPG para vincular tu enlace XMLTV</div>
         </div>
     </div>
     <div class="controls">
@@ -51,6 +54,7 @@
             <option value="latam_200.m3u">🌎 Latam 200</option>
             <option value="latam_400.m3u">🌎 Latam 400</option>
         </select>
+        <button class="btn-epg" onclick="configurarEPG()">⚙️ EPG</button>
     </div>
     <div class="controls">
         <input type="search" id="buscador" placeholder="🔍 Buscar canal..." oninput="filtrarCanales()">
@@ -60,14 +64,82 @@
     <script>
         const GITHUB_RAW = "https://githubusercontent.com";
         const video = document.getElementById('video');
-        let hls = null, canalesActuales = [];
+        let hls = null, canalesActuales = [], epgData = {};
         let favoritos = JSON.parse(localStorage.getItem('iptv_favoritos') || '[]');
+        let epgUrl = localStorage.getItem('iptv_epg_url') || 'https://github.io';
+
+        function parseXMLTVDate(str) {
+            if (!str || str.length < 14) return null;
+            const y = str.slice(0,4), m = str.slice(4,6)-1, d = str.slice(6,8);
+            const H = str.slice(8,10), M = str.slice(10,12), S = str.slice(12,14);
+            const tz = str.match(/([+-]\d{2}):?(\d{2})$/);
+            return tz ? new Date(`${y}-${str.slice(4,6)}-${d}T${H}:${M}:${S}${tz[1]}:${tz[2]}`) : new Date(Date.UTC(y, m, d, H, M, S));
+        }
+
+        function fmtHora(d) {
+            return d ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+        }
+
+        async function cargarEPG() {
+            if (!epgUrl) return;
+            document.getElementById('epgNow').textContent = 'Sincronizando guía XMLTV...';
+            try {
+                const res = await fetch(epgUrl);
+                const doc = new DOMParser().parseFromString(await res.text(), 'text/xml');
+                const map = {};
+                doc.querySelectorAll('programme').forEach(p => {
+                    const ch = (p.getAttribute('channel') || '').toLowerCase();
+                    const start = parseXMLTVDate(p.getAttribute('start'));
+                    const stop = parseXMLTVDate(p.getAttribute('stop'));
+                    const title = p.querySelector('title')?.textContent || 'Sin título';
+                    if (ch && start && stop) {
+                        if (!map[ch]) map[ch] = [];
+                        map[ch].push({ start, stop, title });
+                    }
+                });
+                epgData = map;
+                document.getElementById('epgNow').textContent = 'Guía XMLTV lista';
+                document.getElementById('epgNext').textContent = 'Selecciona un canal para ver horarios';
+            } catch (e) {
+                document.getElementById('epgNow').textContent = 'Transmisión en vivo';
+                document.getElementById('epgNext').textContent = 'Guía XMLTV no disponible';
+            }
+        }
+
+        function actualizarInfoEPG(canal) {
+            const key = (canal.tvgId || canal.name || '').toLowerCase();
+            const lista = epgData[key] || Object.entries(epgData).find(([k]) => k.includes(key) || key.includes(k))?.[1];
+            if (!lista) {
+                document.getElementById('epgNow').textContent = canal.group ? `Categoría: ${canal.group}` : 'En directo';
+                document.getElementById('epgNext').textContent = 'Sin programación horaria para este canal';
+                return;
+            }
+            const ahora = new Date();
+            const idx = lista.findIndex(p => ahora >= p.start && ahora < p.stop);
+            if (idx >= 0) {
+                const act = lista[idx], sig = lista[idx + 1];
+                document.getElementById('epgNow').textContent = `▶ AHORA (${fmtHora(act.start)} - ${fmtHora(act.stop)}): ${act.title}`;
+                document.getElementById('epgNext').textContent = sig ? `⏭ SIGUIENTE (${fmtHora(sig.start)}): ${sig.title}` : '⏭ Fin de programación';
+            } else {
+                document.getElementById('epgNow').textContent = 'En directo';
+                document.getElementById('epgNext').textContent = 'Horario no disponible en este bloque';
+            }
+        }
+
+        function configurarEPG() {
+            const nueva = prompt('Pega la URL de tu archivo XMLTV (.xml):', epgUrl);
+            if (nueva !== null) {
+                epgUrl = nueva.trim();
+                localStorage.setItem('iptv_epg_url', epgUrl);
+                cargarEPG();
+            }
+        }
 
         function playStream(canal, cardEl) {
             document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
             if (cardEl) cardEl.classList.add('active');
-            document.getElementById('epgNow').textContent = `📺 ${canal.name}`;
-            document.getElementById('epgNext').textContent = canal.group ? `${canal.group} | EPG: ${canal.tvgId || 'En vivo'}` : 'Transmisión en directo';
+            document.getElementById('canalTitle').textContent = `📺 ${canal.name}`;
+            actualizarInfoEPG(canal);
             if (hls) hls.destroy();
             if (Hls.isSupported()) {
                 hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, manifestLoadingTimeOut: 15000, fragLoadingTimeOut: 20000 });
@@ -86,10 +158,8 @@
             const list = [];
             for (let i = 0; i < lines.length; i++) {
                 if (lines[i].startsWith('#EXTINF:')) {
-                    const info = lines[i];
-                    const name = info.split(',').pop().trim();
-                    const g = info.match(/group-title="([^"]*)"/i);
-                    const id = info.match(/tvg-id="([^"]*)"/i);
+                    const info = lines[i], name = info.split(',').pop().trim();
+                    const g = info.match(/group-title="([^"]*)"/i), id = info.match(/tvg-id="([^"]*)"/i);
                     const url = (i + 1 < lines.length && !lines[i + 1].startsWith('#')) ? lines[i + 1] : '';
                     if (url) list.push({ name, url, group: g ? g[1] : '', tvgId: id ? id[1] : '' });
                 }
@@ -141,7 +211,7 @@
                 document.getElementById('status').textContent = 'Error al cargar lista.';
             }
         }
-        window.onload = cargarLista;
+        window.onload = () => { cargarLista(); cargarEPG(); };
     </script>
 </body>
 </html>
