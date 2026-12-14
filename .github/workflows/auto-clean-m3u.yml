@@ -22,5 +22,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add *.m3u
+          git add listas/*.m3u
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: renovacion automatica 6h de +2500 canales [skip ci]" && git push)

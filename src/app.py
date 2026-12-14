@@ -20,7 +20,7 @@ def parse_m3u(filepath):
 
 @app.route('/')
 def index():
-    listas = [os.path.basename(f) for f in glob.glob('*.m3u')]
+    listas = [os.path.basename(f) for f in glob.glob('listas/*.m3u')]
     return render_template('index.html', listas=sorted(listas))
 
 @app.route('/api/canales/<lista>')

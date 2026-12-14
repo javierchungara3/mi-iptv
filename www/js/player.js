@@ -1,4 +1,4 @@
-const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/main/";
+const GITHUB_RAW = "https://raw.githubusercontent.com/javierchungara3/mi-iptv/main/listas/";
         const video = document.getElementById('video');
         let hls = null, canalesActuales = [], epgData = {};
         let favoritos = JSON.parse(localStorage.getItem('iptv_favoritos') || '[]');

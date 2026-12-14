@@ -1,7 +1,7 @@
 import os, glob
 
 def test_m3u_files_valid():
-    archivos = glob.glob("*.m3u")
+    archivos = glob.glob("listas/*.m3u")
     assert len(archivos) > 0, "Debe existir al menos una lista .m3u"
     for f in archivos:
         with open(f, encoding="utf-8", errors="ignore") as file:

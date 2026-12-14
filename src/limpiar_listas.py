@@ -33,8 +33,8 @@ def test_url(item):
         return (extinf, url, False)
 
 # A. Limpiar las listas locales existentes
-for filepath in sorted(glob.glob("*.m3u")):
-    if filepath == "global_2000.m3u":
+for filepath in sorted(glob.glob("listas/*.m3u")):
+    if filepath.endswith("global_2000.m3u"):
         continue
     with open(filepath, encoding="utf-8", errors="ignore") as f:
         items = parse_items(f.read())
@@ -70,7 +70,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=50) as ex:
                 break
 
 if vivos_globales:
-    with open("global_2000.m3u", "w", encoding="utf-8") as out:
+    with open("listas/global_2000.m3u", "w", encoding="utf-8") as out:
         out.write("#EXTM3U\n" + "\n".join(f"{e}\n{u}" for e, u in vivos_globales) + "\n")
     print(f"global_2000.m3u generado con {len(vivos_globales)} canales 100% activos")
 
@@ -80,6 +80,6 @@ if bo_items:
     with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
         bo_vivos = [(e, u) for e, u, ok in ex.map(test_url, bo_items) if ok]
     if bo_vivos:
-        with open("bolivia_completa.m3u", "w", encoding="utf-8") as out:
+        with open("listas/bolivia_completa.m3u", "w", encoding="utf-8") as out:
             out.write("#EXTM3U\n" + "\n".join(f"{e}\n{u}" for e, u in bo_vivos) + "\n")
         print(f"bolivia_completa.m3u renovado con {len(bo_vivos)} canales vivos")
