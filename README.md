@@ -1,9 +1,9 @@
 # 📺 Mi IPTV Pro — Reproductor Android & Gestor M3U Autónomo
 
-![Build APK](https://github.com)
-![Auto Clean](https://github.com)
-![Licencia](https://shields.io)
-![Python](https://shields.io)
+![Build APK](https://github.com/javierchungara3/mi-iptv/actions/workflows/build-apk.yml/badge.svg)
+![Auto Clean](https://github.com/javierchungara3/mi-iptv/actions/workflows/auto-clean-m3u.yml/badge.svg)
+![Licencia](https://img.shields.io/badge/Licencia-MIT-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.11-yellow.svg)
 
 Aplicación móvil Android y plataforma de gestión automatizada de listas IPTV (`.m3u`) optimizada para conexiones de bajo ancho de banda (**100k / 200k / 300k**) y Wi-Fi.
 
