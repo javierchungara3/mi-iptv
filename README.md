@@ -1,7 +1,7 @@
 # 📺 Mi IPTV Pro — Reproductor Android & Gestor M3U Autónomo
 
-![Build APK](https://https://github.com/actions/workflows/build-apk.yml/badge.svg)
-![Auto Clean](https://https://github.com/actions/workflows/auto-clean-m3u.yml/badge.svg)
+![Build APK](https://github.com/javierchungara3/mi-iptv/releases/javierchungara3/mi-iptv/actions/javierchungara3/mi-iptv/actions/workflows/build-apk.yml/badge.svg)
+![Auto Clean](https://github.com/javierchungara3/mi-iptv/releases/javierchungara3/mi-iptv/actions/javierchungara3/mi-iptv/actions/workflows/auto-clean-m3u.yml/badge.svg)
 ![Licencia](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.11-yellow.svg)
 
@@ -15,7 +15,7 @@ Aplicación móvil Android y plataforma de gestión automatizada de listas IPTV 
 * **Robot CI/CD cada 6 horas:** Verifica la descarga real de video (`.ts`), filtra enlaces caídos y renueva las listas automáticamente en la nube.
 
 ## 📲 Descarga Directa (APK Android)
-1. Ve a la sección **[Releases](https://https://github.com/releases)** de este repositorio.
+1. Ve a la sección **[Releases](https://github.com/javierchungara3/mi-iptv/releases/javierchungara3/mi-iptv/actions/javierchungara3/mi-iptv/releases)** de este repositorio.
 2. Descarga e instala **`Mi-IPTV-Pro.apk`** directamente en tu teléfono.
 
 ## 📂 Arquitectura del Proyecto
