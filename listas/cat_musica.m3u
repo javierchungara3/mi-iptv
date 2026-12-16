@@ -31,8 +31,6 @@ http://45.167.1.138:8000/play/a04i
 https://stream.arcast.net:4443/correadigital/canal12/playlist.m3u8
 #EXTINF:-1,Ecua Stereo Radio TV (720p)
 https://video.misistemareseller.com:3027/live/ecuastereotvlive.m3u8
-#EXTINF:-1,EnerGeek Radio (720p) [Geo-blocked]
-https://cl-2.backend.energeek.cl/bkp/egradio/mobile/index.m3u8?token=IPTVgh26
 #EXTINF:-1,Escuchame Radio TV (720p) [Not 24/7]
 https://stmv1.transmissaodigital.com/pedro9800/pedro9800/playlist.m3u8
 #EXTINF:-1,FMTV [Not 24/7]
