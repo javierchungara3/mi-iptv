@@ -155,18 +155,12 @@ https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8
 https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8
 #EXTINF:-1,7TV Malaga
 https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8
-#EXTINF:-1,7TV Sevilla
-https://especial7tv.gestec-video.com/hls/7TVSEVILLA.m3u8
 #EXTINF:-1,8 La Marina TV (576p)
 https://streaming005.gestec-video.com/hls/canal24.m3u8
 #EXTINF:-1,8NTV (1080p)
 https://60417ddeaf0d9.streamlock.net/ntv/videontv/playlist.m3u8
-#EXTINF:-1,12tv Alicante (1080p)
-https://cloud.streamingconnect.tv/hls/12tv/12tv2.m3u8
 #EXTINF:-1,13C (1080p)
 https://origin.dpsgo.com/ssai/event/GI-9cp_bT8KcerLpZwkuhw/master.m3u8
-#EXTINF:-1,13E (720p)
-https://origin.dpsgo.com/ssai/event/BBp0VeP6QtOOlH8nu3bWTg/master.m3u8
 #EXTINF:-1,13 Festival (1080p)
 https://origin.dpsgo.com/ssai/event/Nftd0fM2SXasfDlRphvUsg/master.m3u8
 #EXTINF:-1,13 Humor (1080p)
@@ -311,8 +305,6 @@ https://cloudpro.servidoresdestream.com:8081/8010/index.m3u8
 https://5ca9af4645e15.streamlock.net/grd/videogrd/playlist.m3u8
 #EXTINF:-1,Antofagasta TV (1080p)
 https://unlimited6-cl.dps.live/atv/atv.smil/playlist.m3u8
-#EXTINF:-1,Anzoategui TV (360p) [Not 24/7]
-https://vcp2.myplaytv.com/anzoateguitv/anzoateguitv/playlist.m3u8
 #EXTINF:-1,Arabi TV Yecla (1080p)
 https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8
 #EXTINF:-1,Archivos Forenses
@@ -327,8 +319,6 @@ https://streamtv.as3sport.online:3394/hybrid/play.m3u8
 https://video2.lhdserver.es/asiritv/live.m3u8
 #EXTINF:-1,Asomavision (614p)
 https://asomatv.cloud-ip.cc/livestream/stream.m3u8
-#EXTINF:-1,Atabal TV (1080p) [Not 24/7]
-https://vdopanel.jlahozconsulting.com:3648/live/atabaltvlive.m3u8
 #EXTINF:-1,Atacama Noticias (720p) [Not 24/7]
 https://v2.tustreaming.cl/atacamanoticias/index.m3u8
 #EXTINF:-1,Atlantico Television (1080p)
@@ -341,8 +331,6 @@ https://movil.ejeserver.com/live/atvcol.m3u8
 http://190.93.224.42/ATV-SUR/index.m3u8
 #EXTINF:-1,ATV+ (1080p)
 http://45.171.108.253:8888/ATV/index.m3u8
-#EXTINF:-1,Aupur Television (1080p)
-https://canal.aupurtv.co/live/stream/index.m3u8
 #EXTINF:-1,Aurora Media Films (720p)
 https://cdn.streamhispanatv.net:3417/live/auroramflive.m3u8
 #EXTINF:-1,Autentica Television (720p) [Not 24/7]
@@ -507,8 +495,6 @@ https://cloud2.streaminglivehd.com:2020/hls/8036/8036.m3u8
 https://stream.arcast.com.ar/c3lapampa/ngrp:c3lapampa_all/playlist.m3u8
 #EXTINF:-1,Canal 3 Tacural
 http://vivo.canal3tacural.com.ar:8081/hls/stream.m3u8
-#EXTINF:-1,Canal 4 (Costa Rica) (720p)
-http://45.186.106.207:8000/play/a09t/index.m3u8
 #EXTINF:-1,Canal 4 (Uruguay) (1080p)
 http://186.33.57.100:8000/play/a2s8/index.m3u8
 #EXTINF:-1,Canal 4 Catalunya (1080p)
