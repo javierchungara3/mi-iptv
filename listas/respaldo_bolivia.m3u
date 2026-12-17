@@ -149,8 +149,6 @@ https://especial7tv.gestec-video.com/hls/regional.m3u8
 https://streaming004.gestec-video.com/hls/7TVCORDOBA.m3u8
 #EXTINF:-1,7TV Jaen
 https://streaming004.gestec-video.com/hls/7TVJAEN.m3u8
-#EXTINF:-1,7TV Jerez
-https://streaming004.gestec-video.com/hls/7TVJEREZ.m3u8
 #EXTINF:-1,7TV Malaga
 https://streaming004.gestec-video.com/hls/7TVMALAGA.m3u8
 #EXTINF:-1,8 La Marina TV (576p)
@@ -527,8 +525,6 @@ https://live.obslivestream.com/canal8/index.m3u8
 https://canal8mdq.unpocodeawita.workers.dev
 #EXTINF:-1,Canal 8 TV+ (720p)
 https://movil.ejeserver.com/live/canal8tv.m3u8
-#EXTINF:-1,Canal 8 Vision TV (1080p)
-https://tigocloudgen.desdeparaguay.net/satelitaltv/satelitaltv/playlist.m3u8
 #EXTINF:-1,Canal 9 Bio-Bio Television (1080p) [Not 24/7]
 https://unlimited6-cl.dps.live/c9/c9.smil/playlist.m3u8
 #EXTINF:-1,Canal 9 Cosespu
@@ -855,8 +851,6 @@ https://amg00803-cnnfast-amg00803c3-lg-es-5477.playouts.now.amagi.tv/playlist.m3
 https://edge.essastream.com/cntmas/tracks-v1a1/mono.m3u8
 #EXTINF:-1,COCO TV (1080p) [Not 24/7]
 https://edge.essastream.com/canalcocotv/playlist.m3u8
-#EXTINF:-1,Codigo TV (1080p) [Not 24/7]
-https://edge.essastream.com/codigotv/playlist.m3u8
 #EXTINF:-1,Colimdo TV (1080p)
 https://edge.livestreaminggroup.info/colimdotvlive/index.m3u8
 #EXTINF:-1,Colombeia (576p)
@@ -1473,8 +1467,6 @@ https://eu1.servers10.com:8081/8004/index.m3u8
 https://edge.enhdtv.com/8206/index.m3u8
 #EXTINF:-1,La Melinkana TV (720p)
 https://v1.tustreaming.cl/melinkana/index.m3u8
-#EXTINF:-1,La Metro TV (1080p)
-https://jireh-8-hls-video-us-isp.dps.live/hls-video/931b584451fa6dd1313ee66efbfd5802e3f3bcea/metropolitanatv/metropolitanatv.smil/playlist.m3u8
 #EXTINF:-1,La Morada Radio TV (720p)
 https://movil.ejeserver.com/live/lamoradatv.m3u8
 #EXTINF:-1,La Nuestra (1080p)
@@ -1737,8 +1729,6 @@ https://jmp2.uk/plu-66a01b52a4ee27000808ea36.m3u8
 https://jmp2.uk/plu-620fd9f4afb9a80007a9c6d5.m3u8
 #EXTINF:-1,MTV Verguenza ajena (720p)
 https://jmp2.uk/plu-63eb9495a8b227000841bf64.m3u8
-#EXTINF:-1,Multicable TV Las Vegas (1080p)
-https://restreamer.multicable.hn/memfs/2cc95ebc-2da5-4bd0-b74f-5b0ebb1ec287.m3u8
 #EXTINF:-1,Multicable TV Morazan (1080p)
 https://restreamer.multicable.hn/memfs/3addf34d-2147-43f4-8cf0-dc021ec4fc09.m3u8
 #EXTINF:-1,Multicable TV Rio Lindo (1080p)
@@ -1779,8 +1769,6 @@ https://live-evg7.tv360.bitel.com.pe/bitel/nativachanchamayoSRT/playlist.m3u8
 https://shls-live-ak.akamaized.net/out/v1/b06a89a463764d3688cda337d40dc5bf/index.m3u8
 #EXTINF:-1,NatureTime LATAM (684p)
 https://jmp2.uk/plu-681ba2729624e6275efe0044.m3u8
-#EXTINF:-1,Navarrete Television (1080p) [Not 24/7]
-https://cnn.hostlagarto.com/ntvnavarrete/index.m3u8
 #EXTINF:-1,Nayarit Comunica (1080p)
 https://live.iplanay.gob.mx/hls/nayarittv.m3u8
 #EXTINF:-1,NCIS LatAm
@@ -1825,8 +1813,6 @@ https://cdn.streamhispanatv.net:3210/live/nimtvgtlive.m3u8
 https://videohd.live:19360/8076/8076.m3u8
 #EXTINF:-1,Nortevision (1080p)
 http://amaru.dyndns.org:8870/1.m3u8
-#EXTINF:-1,Nortvision (720p)
-https://server.asilivehd.com/live/nortvisi.m3u8
 #EXTINF:-1,Noticias 16 (720p) [Not 24/7]
 https://edge.essastream.com/noticias16/playlist.m3u8
 #EXTINF:-1,Noticias RCN (720p)
