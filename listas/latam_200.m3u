@@ -95,8 +95,6 @@ http://186.33.57.100:8000/play/a27r/index.m3u8
 https://edge.enhdtv.com/teleestrella/index.m3u8
 #EXTINF:-1,TNT Latin America Pacific (1080p)
 https://cdnbarinas.tvzamora.com/tnthd/index.m3u8
-#EXTINF:-1,TNT Sports (Argentina) SD (576p)
-http://181.78.79.131:8000/play/a0mo
 #EXTINF:-1,Tooncast (1080p)
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/69.m3u8
 #EXTINF:-1,Tv Carigso (720p)

@@ -7,8 +7,6 @@ http://138.121.15.230:9002/CINECANAL/index.m3u8
 http://45.171.64.30:6060/play/a04n/index.m3u8
 #EXTINF:-1,TNT Latin America Pacific (1080p)
 https://cdnbarinas.tvzamora.com/tnthd/index.m3u8
-#EXTINF:-1,TNT Sports (Argentina) SD (576p)
-http://181.78.79.131:8000/play/a0mo
 #EXTINF:-1,Warner Channel (1080p)
 https://cdnbarinas.tvzamora.com/warner/index.m3u8
 #EXTINF:-1,AMC en Espanol (1080p)
