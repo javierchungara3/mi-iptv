@@ -71,8 +71,6 @@ http://138.121.15.230:9002/DEPELICULA/index.m3u8
 https://filmex-filmex-xumo.amagi.tv/playlist.m3u8
 #EXTINF:-1,Filmex Clasico (1080p) [Geo-blocked]
 https://filmex-filmexclasico-xumo.amagi.tv/playlist.m3u8
-#EXTINF:-1,FMH Movies (1080p)
-http://45.186.254.75:8000/play/a07j/index.m3u8
 #EXTINF:-1,Golden (1080p)
 http://15.204.196.147:22880/RECEPCION-GOLDEN_LAT-FHD/video.m3u8
 #EXTINF:-1,Golden Plus (1080p)
