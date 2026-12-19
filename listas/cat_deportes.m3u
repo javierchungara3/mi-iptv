@@ -1,10 +1,6 @@
 #EXTM3U
-#EXTINF:-1,Entel Gol+ (1080p)
-http://186.33.57.100:8000/play/a2il/index.m3u8
 #EXTINF:-1,ESPN 5 Latin America (1080p)
 http://181.78.12.119:16123/play/ch19/index.m3u8
-#EXTINF:-1,Tigo Sports (Bolivia) (1080p)
-http://186.33.57.100:8000/play/a27r/index.m3u8
 #EXTINF:-1,AS3 Sport TV (1080p)
 https://streamtv.as3sport.online:3394/hybrid/play.m3u8
 #EXTINF:-1,beIN SPORTS XTRA en Espanol (1080p)
@@ -15,8 +11,6 @@ http://45.171.64.30:6060/play/a039/index.m3u8
 http://45.171.64.30:6060/play/a010
 #EXTINF:-1,Claro Sports (1080p)
 http://45.171.64.30:6060/play/a00w/index.m3u8
-#EXTINF:-1,DSports Uruguay Premium (1080p)
-http://186.33.57.100:8000/play/a2o3/index.m3u8
 #EXTINF:-1,ESPN 2 Latin America Colombia (1080p)
 http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1,ESPN Latin America Colombia (1080p)
