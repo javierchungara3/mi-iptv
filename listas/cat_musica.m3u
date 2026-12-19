@@ -33,8 +33,6 @@ https://stream.arcast.net:4443/correadigital/canal12/playlist.m3u8
 https://video.misistemareseller.com:3027/live/ecuastereotvlive.m3u8
 #EXTINF:-1,Escuchame Radio TV (720p) [Not 24/7]
 https://stmv1.transmissaodigital.com/pedro9800/pedro9800/playlist.m3u8
-#EXTINF:-1,FMTV [Not 24/7]
-https://s2.tvdatta.com:3307/hybrid/play.m3u8
 #EXTINF:-1,HTV (720p)
 http://45.171.64.30:6060/play/a012/index.m3u8
 #EXTINF:-1,La Morada Radio TV (720p)
