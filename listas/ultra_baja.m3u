@@ -1,16 +1,12 @@
 #EXTM3U
 #EXTINF:-1,AXN Latin America Andes (1080p) [188k]
 http://181.78.8.199:8000/play/a0cu/index.m3u8
-#EXTINF:-1,Radio Clasica TV (720p) [397k]
-https://ares.disfrutaenlared.com:1936/clasica/clasica/playlist.m3u8
 #EXTINF:-1,Radio Kollasuyo (720p) [70k]
 https://azura2.bitstreaming.net/hls/kollasuyo3/live.m3u8
 #EXTINF:-1,AXN Latin America Andes (1080p) [193k]
 http://181.78.8.199:8000/play/a0cu/index.m3u8
 #EXTINF:-1,Pluto TV Telenovelas Clasicas [640k]
 https://jmp2.uk/plu-662a69daa0a74e00087a1c72.m3u8
-#EXTINF:-1,Radio Clasica TV (720p) [406k]
-https://ares.disfrutaenlared.com:1936/clasica/clasica/playlist.m3u8
 #EXTINF:-1,Radio Kollasuyo (720p) [70k]
 https://azura2.bitstreaming.net/hls/kollasuyo3/live.m3u8
 #EXTINF:-1,TV Mar La Paz (1080p) [148k]
