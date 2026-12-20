@@ -175,8 +175,6 @@ https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/605795588500
 http://51.222.9.192:3589/stream/play.m3u8
 #EXTINF:-1,ABC-TV Paraguay
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/7.m3u8
-#EXTINF:-1,ABTV Bariloche
-https://videostream.shockmedia.com.ar/hls/abtvbariloche/abtvbariloche.m3u8
 #EXTINF:-1,Acapulco Shore
 https://jmp2.uk/plu-61a52615cbef2500072876e2.m3u8
 #EXTINF:-1,Acento TV
@@ -295,8 +293,6 @@ http://190.93.224.42/ATV/index.m3u8
 https://movil.ejeserver.com/live/atvcol.m3u8
 #EXTINF:-1,ATV Sur (1080p)
 http://190.93.224.42/ATV-SUR/index.m3u8
-#EXTINF:-1,Aurora Media Films (720p)
-https://cdn.streamhispanatv.net:3417/live/auroramflive.m3u8
 #EXTINF:-1,Avatar: La Leyenda de Aang
 https://jmp2.uk/plu-6759ee82bd523200083b4f0f.m3u8
 #EXTINF:-1,AVI (1080p)
@@ -311,8 +307,6 @@ http://138.121.15.230:9002/AXN/index.m3u8
 http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/10.m3u8
 #EXTINF:-1,Az Corazon (720p)
 http://200.115.120.1:8000/play/ca020/index.m3u8
-#EXTINF:-1,AZA TV HD (1280p)
-https://novacasthd.com/hls/azatvhn/index.m3u8
 #EXTINF:-1,Azteca 7 (1080p)
 http://187.245.231.226:8000/play/a0uz/index.m3u8
 #EXTINF:-1,Azteca Honduras (720p)
@@ -381,8 +375,6 @@ https://edge.essastream.com/borealtelevision/tracks-v1a1/mono.m3u8
 https://2-fss-2.streamhoster.com/pl_138/amlst:201284-1347630/playlist.m3u8
 #EXTINF:-1,BTA TV (720p)
 https://cloud.fastchannel.es/manifiest/hls/prog9/btatv.m3u8
-#EXTINF:-1,Buendia TV (1080p)
-https://novacasthd.com/hls/buendiamundo/index.m3u8
 #EXTINF:-1,Buenisima Radio TV
 https://canal.mediaserver.com.co/live/buenisimatv.m3u8
 #EXTINF:-1,BVC
