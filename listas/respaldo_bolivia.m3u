@@ -495,8 +495,6 @@ https://streamconex.com:19360/villamaza/villamaza.m3u8
 https://vivo.solumedia.com:19360/cardinal/cardinal.m3u8
 #EXTINF:-1,Canal ALMA
 https://stmv1.voxtvhd.com.br/canalalmatv/canalalmatv/playlist.m3u8
-#EXTINF:-1,Canal Calima TV (720p)
-https://movil.ejeserver.com/live/calimatv.m3u8
 #EXTINF:-1,Canal Capital (1080p)
 http://138.121.15.230:9002/CANAL-CAPITAL/index.m3u8
 #EXTINF:-1,Canal Catorce (1080p) [Not 24/7]
@@ -733,8 +731,6 @@ https://stream.blserver.cl/hls/ctv/index.m3u8
 http://45.167.1.138:8000/play/a04i
 #EXTINF:-1,Conecta2TV (720p) [Not 24/7]
 https://live.obslivestream.com/conecta2/index.m3u8
-#EXTINF:-1,Conecta TV (720p)
-https://stream8.mexiserver.com:19360/conectatvx/conectatvx.m3u8
 #EXTINF:-1,Conectados con Dios
 https://cdn.oktvus.com/ConectadoConDios/tracks-v2a1/mono.ts.m3u8
 #EXTINF:-1,Conexion TV (1080p)
@@ -1097,8 +1093,6 @@ https://jstre.am/live/jsl:EC0Mq0i6HJU.m3u8
 http://190.60.41.52:25000/play/a05m/index.m3u8
 #EXTINF:-1,HTV (720p)
 http://45.171.64.30:6060/play/a012/index.m3u8
-#EXTINF:-1,Huacho Peru TV
-https://tv.huachotv.com/stream.m3u8
 #EXTINF:-1,Huelva TV (1080p)
 https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8
 #EXTINF:-1,Huila TV (1080p)
