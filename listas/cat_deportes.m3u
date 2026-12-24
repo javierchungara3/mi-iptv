@@ -3,12 +3,6 @@
 https://streamtv.as3sport.online:3394/hybrid/play.m3u8
 #EXTINF:-1,beIN SPORTS XTRA en Espanol (1080p)
 https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
-#EXTINF:-1,Claro Cinema (1080p)
-http://45.171.64.30:6060/play/a039/index.m3u8
-#EXTINF:-1,Claro Musica TV (1080p)
-http://45.171.64.30:6060/play/a010
-#EXTINF:-1,Claro Sports (1080p)
-http://45.171.64.30:6060/play/a00w/index.m3u8
 #EXTINF:-1,ESPN 2 Latin America Colombia (1080p)
 http://38.211.118.56:50002/play/a0fa/index.m3u8
 #EXTINF:-1,ESPN Latin America Colombia (1080p)
