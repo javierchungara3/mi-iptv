@@ -95,8 +95,6 @@ https://edge.enhdtv.com/vostv/index.m3u8
 http://190.181.61.93:8000/play/a00f/index.m3u8
 #EXTINF:-1,Zuraca TV (720p)
 https://tv3.bitstreaming.net:3680/live/zuracatvlive.m3u8
-#EXTINF:-1,3ABN Latino (1080p)
-http://138.59.177.78:9999/play/a0a3/index.m3u8
 #EXTINF:-1,6 Wise Tv (720p)
 https://edge.enhdtv.com/8150/index.m3u8
 #EXTINF:-1,7TV
@@ -565,8 +563,6 @@ https://v2.tustreaming.cl/chilechannel/index.m3u8
 https://v2.tustreaming.cl/chinachannel/index.m3u8
 #EXTINF:-1,China en Vivo (1080p)
 https://fastlive.cctvplus.com/out/v1/e5288609a5e946c2882c797ef969b826/index.m3u8
-#EXTINF:-1,Chocolate FM (720p)
-https://5eaccbab48461.streamlock.net:1936/8180/8180/playlist.m3u8
 #EXTINF:-1,Choluteca TV (1080p)
 https://s.emisoras.tv:8081/cholutecatv/index.m3u8
 #EXTINF:-1,CHTV (1080p)

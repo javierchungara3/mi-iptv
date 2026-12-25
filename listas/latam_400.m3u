@@ -97,8 +97,6 @@ https://edge.enhdtv.com/vostv/index.m3u8
 http://190.181.61.93:8000/play/a00f/index.m3u8
 #EXTINF:-1,Zuraca TV (720p)
 https://tv3.bitstreaming.net:3680/live/zuracatvlive.m3u8
-#EXTINF:-1,3ABN Latino (1080p)
-http://138.59.177.78:9999/play/a0a3/index.m3u8
 #EXTINF:-1,6 Wise Tv (720p)
 https://edge.enhdtv.com/8150/index.m3u8
 #EXTINF:-1,7TV
