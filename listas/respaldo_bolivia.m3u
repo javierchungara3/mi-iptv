@@ -187,8 +187,6 @@ https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8
 http://217.182.77.27/live/alcarriatv-livestream.m3u8
 #EXTINF:-1,Aliento Vision (720p) [Not 24/7]
 https://627bb251f23c7.streamlock.net:444/Alientoenvivo/Alientoenvivo/playlist.m3u8
-#EXTINF:-1,Almeria 24h TV (1080p)
-https://broadcast1.radioponiente.org/almeria24h_aac/index.m3u8
 #EXTINF:-1,Alsacias Television (720p)
 https://s.emisoras.tv:8081/atv/index.m3u8
 #EXTINF:-1,AMC en Espanol (1080p)
@@ -231,8 +229,6 @@ https://streamtv.as3sport.online:3394/hybrid/play.m3u8
 https://asomatv.cloud-ip.cc/livestream/stream.m3u8
 #EXTINF:-1,Atlantico Television (1080p)
 https://live.atlanticotelevision.com/hls/hi/index.m3u8
-#EXTINF:-1,ATV (Peru) (1080p)
-http://190.93.224.42/ATV/index.m3u8
 #EXTINF:-1,ATV Colombia
 https://movil.ejeserver.com/live/atvcol.m3u8
 #EXTINF:-1,ATV Sur (1080p)
@@ -315,8 +311,6 @@ https://canal.mediaserver.com.co/live/buenisimatv.m3u8
 https://vivo.solumedia.com:19360/bvnet/bvnet.m3u8
 #EXTINF:-1,Cable Imagen Armstrong (540p) [Not 24/7]
 https://stream.arcast.com.ar/casse/casse/playlist.m3u8
-#EXTINF:-1,Cablenoticias (1080p)
-http://181.78.211.244:8005/play/a09u/index.m3u8
 #EXTINF:-1,CAD TV
 https://videoserver.tmcreativos.com:19360/dcsajkpvrh/dcsajkpvrh.m3u8
 #EXTINF:-1,Cadena103.TV (720p)
@@ -325,8 +319,6 @@ https://streamlov.alsolnet.com/cadena103/live/playlist.m3u8
 https://tv.bitstreaming.net:3789/live/cdntvlive.m3u8
 #EXTINF:-1,Cadena TV SD (720p)
 https://live-evg10.tv360.bitel.com.pe/bitel/cadenatv/playlist.m3u8
-#EXTINF:-1,Caldera Vision (720p)
-https://tv.arkeo.cl:1936/kymczwbrge/kymczwbrge/playlist.m3u8
 #EXTINF:-1,CaliTV (1080p)
 https://tdcdigital-streams.github.io/iptv/CaliTV.m3u8
 #EXTINF:-1,Campo Abierto TV (720p)
@@ -879,8 +871,6 @@ https://iptv.bitred.cl/euronews/index.m3u8
 https://cdn3.wowza.com/1/TUI5dU5ucnUxdGFD/ZFlVeGRl/hls/live/playlist.m3u8
 #EXTINF:-1,EWTN Espana (1080p)
 https://1211313014.rsc.cdn77.org/1211313014/index.m3u8
-#EXTINF:-1,Exitosa TV (1080p)
-http://190.93.224.42/EXITOSA/index.m3u8
 #EXTINF:-1,Expresa TV (720p)
 https://5ca9af4645e15.streamlock.net/teleradio/smil:teleradio.smil/playlist.m3u8
 #EXTINF:-1,Extra 86 TV (720p) [Not 24/7]
@@ -1119,8 +1109,6 @@ https://59d39900ebfb8.streamlock.net/top102/top102/playlist.m3u8
 https://59d39900ebfb8.streamlock.net/top107/top107/playlist.m3u8
 #EXTINF:-1,La Tremenda TV (1080p)
 https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8
-#EXTINF:-1,La Voz de Jesus HD (720p) [Not 24/7]
-https://183.giatvcdn.com/giatvplayout7/giatv-208429/playlist.m3u8
 #EXTINF:-1,La-X (720p)
 https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8
 #EXTINF:-1,LAMIL35 TV (720p)
@@ -1151,8 +1139,6 @@ https://streaming.onnethn.com/LIFETIME/index.m3u8
 https://tv.arkeo.cl:1936/radiolila/radiolila/playlist.m3u8
 #EXTINF:-1,Lobo TV (720p)
 https://5ca3e84a76d30.streamlock.net/tvlobo/videotvlobo/playlist.m3u8
-#EXTINF:-1,Loreto TV (720p)
-https://loretotv.moxapps.shop/live/QFM7KYOlxWd47ybXB3Z1u2P13Py1/index.m3u8
 #EXTINF:-1,Los Angeles TV Radio
 https://stmv6.voxtvhd.com.br/losangeles/losangeles/playlist.m3u8
 #EXTINF:-1,Los archivos del FBI
@@ -1199,16 +1185,6 @@ https://movil.ejeserver.com/live/masmusica.m3u8
 https://live-evg5.tv360.bitel.com.pe/bitel/mastertvSRT/playlist.m3u8
 #EXTINF:-1,Master Video (1080p)
 https://eco.streams.ovh:8081/mastervideotv/index.m3u8
-#EXTINF:-1,Maxcine 2 (720p)
-https://183.giatvcdn.com/giatvplayout7/giatv-209163/playlist.m3u8
-#EXTINF:-1,Maxcine (720p)
-https://183.giatvcdn.com/giatvplayout7/giatv-208138/playlist.m3u8
-#EXTINF:-1,Maxcine Comedy (720p)
-https://183.giatvcdn.com/giatvplayout7/giatv-208730/playlist.m3u8
-#EXTINF:-1,Maxcine Family (720p)
-https://183.giatvcdn.com/giatvplayout7/giatv-208817/playlist.m3u8
-#EXTINF:-1,Maxcine Kids (720p)
-https://183.giatvcdn.com/giatvplayout7/giatv-209909/playlist.m3u8
 #EXTINF:-1,Maxivision TV (720p)
 https://video03.logicahost.com.br/maxivisiontv/maxivisiontv/playlist.m3u8
 #EXTINF:-1,Medium (Germany)
