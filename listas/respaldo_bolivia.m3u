@@ -995,8 +995,6 @@ https://videoserver.tmcreativos.com:19360/abbftuhxxs/abbftuhxxs.m3u8
 https://imagenuniversaltv.net:3026/live/juanpabloduartetvlive.m3u8
 #EXTINF:-1,Jubilo TV (720p)
 http://173.249.60.54/hls/jubilotv.m3u8
-#EXTINF:-1,Junior Technologia TV (1080p) [Not 24/7]
-https://streamunoapp.com:3616/live/juniorrodrigueztvlive.m3u8
 #EXTINF:-1,Justicia TV (Mexico) (720p)
 https://live-scjn.ovp-vivaro.digital/ovp-origin/638a22b47746d/playlist.m3u8
 #EXTINF:-1,Kanal D Drama (1080p)
@@ -1047,8 +1045,6 @@ https://redirector.rudo.video/hls-video/339f69c6122f6d8f4574732c235f09b7683e31a5
 https://eu1.servers10.com:8081/8068/index.m3u8
 #EXTINF:-1,La Red (1080p)
 http://186.33.57.100:8000/play/a2sz/index.m3u8
-#EXTINF:-1,La Ruta TV
-https://streamunoapp.com:3983/live/larutatvlive.m3u8
 #EXTINF:-1,La Tele (1080p)
 http://190.93.224.42/LA-TELE/index.m3u8
 #EXTINF:-1,La Top 102.9 (720p)
