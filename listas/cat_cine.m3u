@@ -45,8 +45,6 @@ https://filmex-filmexclasico-xumo.amagi.tv/playlist.m3u8
 http://45.5.118.152:8000/play/a03p/index.m3u8
 #EXTINF:-1,HBO Latin America SD (1080p)
 https://streaming.onnethn.com/HBO/playlist.m3u8
-#EXTINF:-1,Imagen Universal TV
-https://imagenuniversaltv.net:3771/live/iutvlive.m3u8
 #EXTINF:-1,Mega Cine TV (1080p)
 https://cnn.hostlagarto.com/megacinetv/playlist.m3u8
 #EXTINF:-1,MyTime Movie Network (Mexico) (720p)
