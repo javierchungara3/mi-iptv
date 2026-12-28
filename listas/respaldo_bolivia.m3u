@@ -19,8 +19,6 @@ http://190.181.61.93:8000/play/a00k/index.m3u8
 http://190.181.61.93:8000/play/a00q/index.m3u8
 #EXTINF:-1,Comedy Central Latin America (1080p)
 http://190.93.224.42/COMEDY-CENTRAL/index.m3u8
-#EXTINF:-1,Conectatel TV (720p)
-https://edge.enhdtv.com/conectatel/index.m3u8
 #EXTINF:-1,Coral TV (720p)
 https://tv.mediacp.eu:8081/coraltv/index.m3u8
 #EXTINF:-1,Delta TV
@@ -73,8 +71,6 @@ http://190.181.61.93:8000/play/1913/index.m3u8
 http://190.181.61.93:8000/play/1910/index.m3u8
 #EXTINF:-1,UPEA TV (720p)
 http://190.181.61.93:8000/play/a00h/index.m3u8
-#EXTINF:-1,Vos TV (Bolivia) (1080p)
-https://edge.enhdtv.com/vostv/index.m3u8
 #EXTINF:-1,VTV Canal 17 (720p)
 http://190.181.61.93:8000/play/a00f/index.m3u8
 #EXTINF:-1,Zuraca TV (720p)
@@ -167,8 +163,6 @@ https://mdstrm.com/live-stream-playlist/6931a0eb06778645348008e0.m3u8
 https://5bf8041cb3fed.streamlock.net/AlcanceTV/AlcanceTV/playlist.m3u8
 #EXTINF:-1,Alcarria TV (576p) [Not 24/7]
 http://217.182.77.27/live/alcarriatv-livestream.m3u8
-#EXTINF:-1,Aliento Vision (720p) [Not 24/7]
-https://627bb251f23c7.streamlock.net:444/Alientoenvivo/Alientoenvivo/playlist.m3u8
 #EXTINF:-1,Alsacias Television (720p)
 https://s.emisoras.tv:8081/atv/index.m3u8
 #EXTINF:-1,AMC en Espanol (1080p)
@@ -371,8 +365,6 @@ https://vivo.solumedia.com:19360/dadaproductora/dadaproductora.m3u8
 https://stream.giostreaming.app/canal11/canal11.m3u8
 #EXTINF:-1,Canal 21 Huancayo (720p)
 https://play.agenciastreaming.com:8081/tvwanka/tracks-v1/index.fmp4.m3u8
-#EXTINF:-1,Canal 21 Tachira (360p)
-https://stmv2.voxtvhd.com.br/canal21/canal21/playlist.m3u8
 #EXTINF:-1,Canal 22 (1080p)
 https://media.cdnvid.com/public/7c3g8h159tip.m3u8
 #EXTINF:-1,Canal 22 Nacional (720p) [Geo-blocked]
@@ -409,8 +401,6 @@ https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/dad6a736-
 https://ccstreaming.packet.mx/WebRTCAppEE/streams/45.1_kd5oiNTTWO0gEOFc431277834.m3u8
 #EXTINF:-1,Canal del Sol (1080p) [Not 24/7]
 https://stream.canaldelsol.com/sol26/live_1080.m3u8
-#EXTINF:-1,Canal Diocesano (576p)
-https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8
 #EXTINF:-1,Canal Dos (720p)
 http://131.221.41.94/hls/canal2.m3u8
 #EXTINF:-1,Canal DTV (720p)
@@ -959,8 +949,6 @@ https://redirector.dps.live/hls/itv/playlist.m3u8
 http://200.59.191.177:8000/play/a00j/index.m3u8
 #EXTINF:-1,JARABACOA TV (1080p) [Not 24/7]
 https://streaming.jarabacoatv.com/Jarabacoa_tv/playlist.m3u8
-#EXTINF:-1,JBN TV (1080p)
-https://tv.webmedialive.com/jbn_live/enlace/playlist.m3u8
 #EXTINF:-1,Josue TV (1080p)
 https://videoserver.tmcreativos.com:19360/abbftuhxxs/abbftuhxxs.m3u8
 #EXTINF:-1,Jubilo TV (720p)
@@ -1029,8 +1017,6 @@ https://vtm2.msinteractiva.com/lamil35/lamil35/playlist.m3u8
 https://streaming5.globalhostla.com/rtplive/lapuracrema/playlist.m3u8
 #EXTINF:-1,Las Tortugas Ninja (720p)
 https://jmp2.uk/plu-63dd5d7a4e83e700088fbca8.m3u8
-#EXTINF:-1,LatacungaTV (360p)
-https://stmv1.voxtvhd.com.br/latacungatv/latacungatv/playlist.m3u8
 #EXTINF:-1,Latina (1080p)
 http://190.93.224.42/LATINA/index.m3u8
 #EXTINF:-1,Latina Noticias 24/7 (1080p)
@@ -1071,8 +1057,6 @@ https://livetv.305streamhd.com:3667/live/majestadtvlive.m3u8
 https://live.obslivestream.com/makaomux/index.m3u8
 #EXTINF:-1,Mana Iglesia Online (1080p) [Not 24/7]
 https://w2.manasat.com/iglesia-online/smil:iglesia-online.smil/playlist.m3u8
-#EXTINF:-1,Manaclar Television (1080p) [Not 24/7]
-https://5790d294af2dc.streamlock.net/manaclar/manaclar/playlist.m3u8
 #EXTINF:-1,Manavision (480p)
 https://play.once.net.ec/play/Ily2oYdd3E1fi9wK2zORoRovFU9P5xM0g3CNVK2MT0M/.m3u8
 #EXTINF:-1,Maniel TV (720p) [Not 24/7]

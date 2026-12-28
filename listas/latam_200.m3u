@@ -21,8 +21,6 @@ http://190.181.61.93:8000/play/a00k/index.m3u8
 http://190.181.61.93:8000/play/a00q/index.m3u8
 #EXTINF:-1,Comedy Central Latin America (1080p)
 http://190.93.224.42/COMEDY-CENTRAL/index.m3u8
-#EXTINF:-1,Conectatel TV (720p)
-https://edge.enhdtv.com/conectatel/index.m3u8
 #EXTINF:-1,Coral TV (720p)
 https://tv.mediacp.eu:8081/coraltv/index.m3u8
 #EXTINF:-1,Delta TV
@@ -75,8 +73,6 @@ http://190.181.61.93:8000/play/1913/index.m3u8
 http://190.181.61.93:8000/play/1910/index.m3u8
 #EXTINF:-1,UPEA TV (720p)
 http://190.181.61.93:8000/play/a00h/index.m3u8
-#EXTINF:-1,Vos TV (Bolivia) (1080p)
-https://edge.enhdtv.com/vostv/index.m3u8
 #EXTINF:-1,VTV Canal 17 (720p)
 http://190.181.61.93:8000/play/a00f/index.m3u8
 #EXTINF:-1,Zuraca TV (720p)
