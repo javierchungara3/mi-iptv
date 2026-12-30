@@ -23,8 +23,6 @@ http://190.93.224.42/COMEDY-CENTRAL/index.m3u8
 https://tv.mediacp.eu:8081/coraltv/index.m3u8
 #EXTINF:-1,Delta TV
 https://st.deltaboliviainstitucion.org:3778/hybrid/play.m3u8
-#EXTINF:-1,EL DEBER (1080p)
-https://master.tucableip.com/eldebertv/index.m3u8
 #EXTINF:-1,En Vivo TV (1080p)
 http://190.181.61.93:8000/play/1520/index.m3u8
 #EXTINF:-1,Gigavision La Paz (1080p)
@@ -273,8 +271,6 @@ https://v2.tustreaming.cl/catvlive/index.m3u8
 https://5e85d90130e77.streamlock.net/6052/6052/playlist.m3u8
 #EXTINF:-1,CampusTV (720p) [Not 24/7]
 https://pantera1-100gb-cl-movistar.dps.live/campustv/campustv.smil/playlist.m3u8
-#EXTINF:-1,Cana TV Digital (720p) [Not 24/7]
-https://cdnfox.hostlagarto.com/canatvdigital/index.m3u8
 #EXTINF:-1,Canal 1 Nuble (1080p)
 https://tls-cl.cdnz.cl/canal21tv/live/playlist.m3u8
 #EXTINF:-1,Canal 2 (El Salvador) (576p)
