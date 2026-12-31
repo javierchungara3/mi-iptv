@@ -3,8 +3,6 @@
 https://streamlov.alsolnet.com/grupocentrobo/live/playlist.m3u8
 #EXTINF:-1,Radio Kollasuyo (720p)
 https://azura2.bitstreaming.net/hls/kollasuyo3/live.m3u8
-#EXTINF:-1,Radio Universitaria San Andres (720p)
-https://edge.enhdtv.com/8054/index.m3u8
 #EXTINF:-1,Beats Radio (480p)
 https://videostream.shockmedia.com.ar:19360/beatsradio/beatsradio.m3u8
 #EXTINF:-1,Blu Radio (720p)
@@ -39,7 +37,5 @@ https://mediacp.zonaradio.net/hls/meltv/meltv.m3u8
 http://45.226.205.96:48000/play/a0f8/index.m3u8
 #EXTINF:-1,Mi Musica Salsa (1080p)
 http://38.134.250.110:8000/play/a02m/index.m3u8
-#EXTINF:-1,Mi Radio TV (1080p)
-https://scl.edge.grupoz.cl/miradio2/live/playlist.m3u8
 #EXTINF:-1,Music TV Granada (1080p) [Not 24/7]
 https://cloudvideo.servers10.com:8081/8032/index.m3u8
